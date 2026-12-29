@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Ilustração provisória — Fachada">
+  <title>Placeholder de marca — Fachada</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cf5a1e"/>
+      <stop offset="1" stop-color="#241f1a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.32" cy="0.24" r="0.86">
+      <stop offset="0" stop-color="#f6efe4" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#f6efe4" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#f6efe4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g fill="none" stroke="#f6efe4" stroke-opacity="0.16">
+    <circle cx="800" cy="520" r="290" stroke-width="1"/>
+    <circle cx="800" cy="520" r="380" stroke-width="0.6"/>
+  </g>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.5"/>
+  <text x="800" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="135" fill="#f6efe4" fill-opacity="0.9" letter-spacing="1">Fachada</text>
+  <text x="800" y="605" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="42" fill="#f6efe4" fill-opacity="0.5" letter-spacing="4">FOTO REAL EM FALTA</text>
+</svg>

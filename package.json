@@ -1,0 +1,30 @@
+{
+  "name": "burako-da-velha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website premium cinematográfico para o restaurante Burako da Velha — Matola, Moçambique.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/cormorant-garamond": "^6.0.1",
+    "framer-motion": "^11.5.4",
+    "lucide-react": "^0.445.0",
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.5",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Burako da Velha — Restaurante, Padaria e Pastelaria",
+  "short_name": "Burako da Velha",
+  "description": "Restaurante, padaria, pastelaria e esplanada na EN4, Matola, Moçambique.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14110e",
+  "theme_color": "#14110e",
+  "lang": "pt-MZ",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    {
+      "src": "/images/brand/logo-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
