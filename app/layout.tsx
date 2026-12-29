@@ -96,17 +96,12 @@ function RestaurantJsonLd() {
     },
     sameAs: [siteConfig.facebook],
     hasMap: siteConfig.waze,
-    openingHoursSpecification: siteConfig.hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek:
-        h.days === "Segunda a Sexta"
-          ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-          : h.days === "Sábado"
-          ? ["Saturday"]
-          : ["Sunday"],
-      opens: h.open,
-      closes: h.close,
-    })),
+    // Nota deliberada: `openingHoursSpecification` NÃO é emitido.
+    // Os horários atuais são indicativos e ainda não foram confirmados pelo
+    // restaurante; publicá-los em dados estruturados seria afirmar ao Google
+    // algo que ainda não é verdade. Ver ASSETS-PENDENTES.md — ao confirmar,
+    // mover `hours` para `hoursConfirmed` e reintroduzir este bloco.
+    // geo é aproximado (centro da Matola); refinar com o pin oficial.
   };
   return (
     <script
