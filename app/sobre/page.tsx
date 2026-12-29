@@ -21,9 +21,9 @@ const confirmed = [
     detail: siteConfig.address.country,
   },
   {
-    label: "Conceito",
-    value: "Restaurante · Padaria · Pastelaria",
-    detail: "Com esplanada",
+    label: "Conceito oficial",
+    value: "Três salas",
+    detail: "Padaria Pastelaria · Restaurante · Esplanada",
   },
   {
     label: "Telefone publicado",
@@ -38,7 +38,7 @@ export default function SobrePage() {
       <PageHeader
         eyebrow="A casa"
         titleLines={["Burako", "da Velha"]}
-        intro="Um endereço na EN4, na Matola, onde a padaria abre cedo, a cozinha trabalha sabores de matriz moçambicana e a esplanada convida a ficar."
+        intro="Um endereço na EN4, na Matola, em três salas: a padaria e pastelaria, a sala de restaurante e a esplanada. A cozinha é descrita como maioritariamente portuguesa, com peixe e mariscos."
         actions={
           <>
             <LinkButton href="/menu" variant="primary" size="md">
@@ -110,15 +110,24 @@ export default function SobrePage() {
                 <p className="flex items-start gap-3 text-sm leading-relaxed text-warmwhite/85">
                   <CircleAlert size={17} className="mt-0.5 shrink-0 text-ember" aria-hidden="true" />
                   <span>
-                    A história do nome, o ano de abertura e o percurso da casa ainda
-                    têm de ser confirmados pelo restaurante. Preferimos deixar o
-                    espaço vazio a publicar factos inventados.
+                    A origem do nome, o ano de abertura e o percurso da casa ainda
+                    têm de ser confirmados pela casa. A narrativa deste site só usa
+                    informação oficial ou citada publicamente.
                   </span>
                 </p>
               </div>
             </Reveal>
 
             <Reveal delay={180}>
+              <div className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-warmwhite/10 bg-warmwhite/8 sm:grid-cols-2">
+                {siteConfig.extras.map((e) => (
+                  <div key={e.label} className="bg-charcoal-950 p-5">
+                    <p className="text-sm font-medium text-warmwhite">{e.label}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-faint">{e.note}</p>
+                  </div>
+                ))}
+              </div>
+
               <div className="mt-8 flex flex-wrap gap-3">
                 <LinkButton
                   href={contactLinks.whatsapp}

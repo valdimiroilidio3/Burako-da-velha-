@@ -1,194 +1,206 @@
 import type { MenuCategory, MenuItem } from "@/types/menu";
 
 /**
- * ESTADO DOS DADOS DO MENU
- * ------------------------
- * Os dados abaixo são ILUSTRATIVOS e servem para demonstrar a experiência
- * digital. NÃO são preços nem pratos oficiais do Burako da Velha.
+ * ESTADO DOS DADOS DO MENU — 2.ª revisão (com verificação externa)
+ * ---------------------------------------------------------------
+ * Não existe carta oficial pública deste restaurante com preços: as páginas de
+ * terceiros (menuweb, agregadores) só trazem etiquetas automáticas — pão,
+ * cerveja, café — e o link do Facebook não é acessível sem sessão iniciada.
  *
- * Antes de publicar, o restaurante deve confirmar:
- *  - lista real de pratos e respetivas categorias;
- *  - preços em MZN;
- *  - disponibilidade;
- *  - opções adicionais (ex.: tamanho, acompanhamentos);
- *  - fotografias reais de cada prato.
+ * Por isso este cartão NÃO é uma lista de pratos oficiais. Cada item traz um
+ * campo `source` que diz de onde veio:
  *
- * Enquanto `MENU_CONFIRMED` for `false`, a interface apresenta avisos claros
- * e usa "Sob consulta" em vez de valores fictícios.
+ *   oficial     confirmado pela casa  → zero itens nesta versão
+ *   avaliacoes  citado por clientes em avaliações públicas
+ *   agregador   lista de terceiros, sem garantia
+ *   a_confirmar estrutura inferida do negócio
+ *
+ * A estrutura segue a descrição OFICIAL da página do restaurante:
+ * "O Burako da Velha é constituído por três salas, a sala de Padaria
+ *  Pastelaria, a sala de restaurante e uma 'esplanada'".
+ *
+ * Para publicar a carta real é preciso do dono: nomes exactos, preços em MZN,
+ * disponibilidade e fotografias (ver ASSETS-PENDENTES.md §2).
  */
 export const MENU_CONFIRMED = false;
 
 export const MENU_DATA_NOTE =
-  "Dados ilustrativos — aguarda confirmação oficial do restaurante.";
+  "Cartão em construção: os itens abaixo vêm de fontes públicas e ainda não foram confirmados pela casa. Nomes, preços e disponibilidade podem mudar.";
+
+/** As três salas são descrição oficial da página do restaurante. */
+export const ROOMS_DESCRIPTION =
+  "O Burako da Velha é constituído por três salas: a sala de Padaria Pastelaria, a sala de restaurante e uma esplanada.";
 
 export const categories: MenuCategory[] = [
   {
-    id: "entradas",
-    name: "Entradas",
-    tagline: "Para partilhar",
-    description:
-      "Aberturas lentas e sabores que preparam a mesa para o que vem a seguir.",
-  },
-  {
-    id: "principais",
-    name: "Pratos Principais",
-    tagline: "Cozinha de matriz moçambicana",
-    description:
-      "Receitas de conforto, tempero presente e técnica de fogo e forno.",
-  },
-  {
     id: "padaria",
-    name: "Padaria & Pão",
-    tagline: "Forno diário",
+    name: "Padaria",
+    tagline: "Sala 1 · forno diário",
     description:
-      "Pão de cada dia, feito com tempo e farinha de qualidade.",
+      "A padaria é a sala que abre o dia. O pão fresco é o item mais citado por quem visita a casa.",
+    room: "Padaria Pastelaria",
   },
   {
     id: "pastelaria",
     name: "Pastelaria",
-    tagline: "Doce da casa",
+    tagline: "Sala 1 · doces e bolos",
     description:
-      "Doçaria portuguesa e moçambicana, com o toque da pastelaria da velha.",
+      "Bolos e docaria da casa, mostrados ao balcão e pedidos à sobremesa.",
+    room: "Padaria Pastelaria",
+  },
+  {
+    id: "restaurante",
+    name: "Restaurante",
+    tagline: "Sala 2 · cozinha portuguesa e mariscos",
+    description:
+      "A sala de mesa. As avaliações descrevem a cozinha como maioritariamente portuguesa, com variedade de pratos de marisco.",
+    room: "Sala de restaurante",
   },
   {
     id: "bebidas",
     name: "Bebidas",
-    tagline: "Refresca e aquece",
-    description: "Da refrescante à reconfortante, para cada hora do dia.",
+    tagline: "Sala 2 e esplanada",
+    description:
+      "Da cerveja bem fresca ao café da tarde, servidas na sala e na esplanada.",
+    room: "Restaurante e esplanada",
   },
 ];
 
-/**
- * Caminhos de imagem usam o sistema de placeholders de marca.
- * Quando as fotografias reais chegarem, basta substituir o valor de `image`
- * pelo caminho em /public/images/menu/ e mudar `imagePlaceholder` para false.
- */
 export const menuItems: MenuItem[] = [
-  // ----------------------------- ENTRADAS -----------------------------
+  // ------------------------------- PADARIA -------------------------------
   {
-    id: "entrada-couve",
-    name: "Couve à moda da casa",
-    category: "entradas",
-    description:
-      "Couve refogada lentamente com alho e azeite, sobre um fundo de batata doce.",
-    price: null,
-    image: "placeholder:entradas",
-    imagePlaceholder: true,
-    available: true,
-    featured: true,
-    note: "Ideal para partilhar à mesa.",
-  },
-  {
-    id: "entrada-camaron",
-    name: "Camarão grelhado",
-    category: "entradas",
-    description:
-      "Camarão fresco grelhado no carvão, com limão e piri-piri da casa.",
-    price: null,
-    image: "placeholder:entradas",
-    imagePlaceholder: true,
-    available: true,
-  },
-  // -------------------------- PRATOS PRINCIPAIS --------------------------
-  {
-    id: "principal-matapa",
-    name: "Matapa",
-    category: "principais",
-    description:
-      "Folhas de mandioca cozidas em leite de coco e amendoim, com peixe ou carne.",
-    price: null,
-    image: "placeholder:principais",
-    imagePlaceholder: true,
-    available: true,
-    featured: true,
-  },
-  {
-    id: "principal-frango",
-    name: "Frango à zambeziana",
-    category: "principais",
-    description:
-      "Frango marinado em limão e especiarias, grelhado e servido com arroz.",
-    price: null,
-    image: "placeholder:principais",
-    imagePlaceholder: true,
-    available: true,
-  },
-  {
-    id: "principal-peixe",
-    name: "Peixe fresco grelhado",
-    category: "principais",
-    description:
-      "Peixe do dia grelhado no carvão, acompanhado de salada da estação.",
-    price: null,
-    image: "placeholder:principais",
-    imagePlaceholder: true,
-    available: false,
-  },
-  // --------------------------- PADARIA & PÃO ---------------------------
-  {
-    id: "padaria-pao-caseiro",
-    name: "Pão caseiro",
+    id: "padaria-pao-fresco",
+    name: "Pão fresco do dia",
     category: "padaria",
-    description: "Pão de forma ou redondo, fornado diariamente na padaria.",
+    description:
+      "Pão cozido na padaria da casa, vendido ao balcão ao longo do dia.",
     price: null,
     image: "placeholder:padaria",
     imagePlaceholder: true,
+    source: "avaliacoes",
+    sourceNote:
+      "«Nice place to Eat ..specially fresh bread» e «the freshest bread ever» — avaliações públicas.",
+    exactName: false,
+    available: true,
+    featured: true,
+  },
+  // ------------------------------ PASTELARIA ------------------------------
+  {
+    id: "pastelaria-bolos",
+    name: "Bolos e docaria da casa",
+    category: "pastelaria",
+    description:
+      "Bolos e doces feitos na pastelaria, expostos ao balcão para levar ou comer na mesa.",
+    price: null,
+    image: "placeholder:pastelaria",
+    imagePlaceholder: true,
+    source: "avaliacoes",
+    sourceNote:
+      "«Very nice bakery excelent bread and cakes» — avaliação pública.",
+    exactName: false,
     available: true,
     featured: true,
   },
   {
-    id: "padaria-bolo-fuba",
-    name: "Bolo de fuba",
-    category: "padaria",
-    description: "Bolo tradicional de farinha de milho, húmido e reconfortante.",
-    price: null,
-    image: "placeholder:padaria",
-    imagePlaceholder: true,
-    available: true,
-  },
-  // ----------------------------- PASTELARIA -----------------------------
-  {
-    id: "pastelaria-bolo-bolo",
-    name: "Bolo da casa",
+    id: "pastelaria-sobremesas",
+    name: "Sobremesas",
     category: "pastelaria",
-    description: "Bolo de massa leve, recheio à escolha, feito na pastelaria.",
+    description:
+      "Fecho de refeição escolhido ao balcão; a equipa ajuda na escolha.",
     price: null,
     image: "placeholder:pastelaria",
     imagePlaceholder: true,
+    source: "avaliacoes",
+    sourceNote:
+      "«staff were very helpful in choosing deserts» — avaliação pública.",
+    exactName: false,
+    available: true,
+  },
+  // ------------------------------ RESTAURANTE ------------------------------
+  {
+    id: "restaurante-cozinha-portuguesa",
+    name: "Cozinha portuguesa",
+    category: "restaurante",
+    description:
+      "O núcleo do cartão da sala de restaurante: pratos de cozinha portuguesa servidos ao almoço e ao jantar.",
+    price: null,
+    image: "placeholder:principais",
+    imagePlaceholder: true,
+    source: "avaliacoes",
+    sourceNote:
+      "«the menu is mostly Portuguese food», «Portuguese cuisine right by the N4 road» — avaliações públicas.",
+    exactName: false,
     available: true,
     featured: true,
+    note: "Pede-se ao restaurante a lista exacta dos pratos desta secção.",
   },
   {
-    id: "pastelaria-pao-doce",
-    name: "Pão doce",
-    category: "pastelaria",
-    description: "Pequeno doce de massa fermentada, polvilhado com açúcar.",
+    id: "restaurante-leitao",
+    name: "Leitão",
+    category: "restaurante",
+    description:
+      "O prato singled por um visitante como paragem obrigatória da casa.",
     price: null,
-    image: "placeholder:pastelaria",
+    image: "placeholder:principais",
     imagePlaceholder: true,
+    source: "avaliacoes",
+    sourceNote:
+      "«if you go there you must try their leitao» — avaliação pública.",
+    exactName: true,
     available: true,
   },
-  // ------------------------------ BEBIDAS ------------------------------
   {
-    id: "bebida-sumos",
-    name: "Sumos naturais",
+    id: "restaurante-mariscos",
+    name: "Peixe e mariscos",
+    category: "restaurante",
+    description:
+      "Variedade de pratos de marisco e peixe, além da cozinha portuguesa.",
+    price: null,
+    image: "placeholder:principais",
+    imagePlaceholder: true,
+    source: "avaliacoes",
+    sourceNote:
+      "«They also have a variety of seafood dishes too»; categorias públicas: Seafood.",
+    exactName: false,
+    available: true,
+  },
+  // ------------------------------- BEBIDAS -------------------------------
+  {
+    id: "bebidas-cerveja",
+    name: "Cerveja ao pressão",
     category: "bebidas",
-    description: "Sumos da estação, espremidos no momento.",
+    description:
+      "Cerveja fresca ao balcão e na esplanada — a mais referida nas visitas.",
     price: null,
     image: "placeholder:bebidas",
     imagePlaceholder: true,
+    source: "avaliacoes",
+    sourceNote:
+      "«love the cold beer» e «Nice cool draft 2M» — avaliações públicas.",
+    exactName: false,
     available: true,
   },
   {
-    id: "bebida-cafe",
-    name: "Café da casa",
+    id: "bebidas-cafe",
+    name: "Café",
     category: "bebidas",
-    description: "Café moído e servido quente, com o ritual da esplanada.",
+    description: "Café servido ao balcão da padaria e na esplanada.",
     price: null,
     image: "placeholder:bebidas",
     imagePlaceholder: true,
+    source: "agregador",
+    sourceNote: "Categoria 'Hot Drinks: Coffee' em lista de terceiros.",
+    exactName: false,
     available: true,
   },
+];
+
+/** Legenda de proveniência mostrada no topo do cartão. */
+export const SOURCE_LEGEND = [
+  { label: "citado em avaliações", meaning: "clientes em listas públicas" },
+  { label: "fonte de terceiros", meaning: "agregador, sem garantia" },
+  { label: "a confirmar", meaning: "ainda sem confirmação da casa" },
+  { label: "confirmado pela casa", meaning: "oficial" },
 ];
 
 export function getCategory(id: string): MenuCategory | undefined {
@@ -197,4 +209,17 @@ export function getCategory(id: string): MenuCategory | undefined {
 
 export function getItemsByCategory(categoryId: string): MenuItem[] {
   return menuItems.filter((item) => item.category === categoryId);
+}
+
+/** Itens já confirmados pela casa (hoje: nenhum). */
+export function confirmedItems(): MenuItem[] {
+  return menuItems.filter((i) => i.source === "oficial");
+}
+
+/** Contagem por proveniência, para o resumo de estado do cartão. */
+export function sourceCounts(): Record<string, number> {
+  return menuItems.reduce<Record<string, number>>((acc, i) => {
+    acc[i.source] = (acc[i.source] ?? 0) + 1;
+    return acc;
+  }, {});
 }

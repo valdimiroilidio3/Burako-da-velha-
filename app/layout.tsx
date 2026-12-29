@@ -85,12 +85,12 @@ export const viewport: Viewport = {
 function RestaurantJsonLd() {
   const data = {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
+    "@type": ["Restaurant", "Bakery"],
     name: siteConfig.legalName,
     description: siteConfig.description,
     url: siteConfig.url,
     telephone: siteConfig.phone,
-    servesCuisine: ["Moçambicana", "Padaria", "Pastelaria"],
+    servesCuisine: ["Portuguesa", "Mariscos", "Padaria e Pastelaria"],
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.street,
@@ -98,12 +98,18 @@ function RestaurantJsonLd() {
       addressRegion: siteConfig.address.region,
       addressCountry: siteConfig.address.countryCode,
     },
+    // geo de listagem pública (ainda não confirmado pela casa — ver nota abaixo)
     geo: {
       "@type": "GeoCoordinates",
       latitude: siteConfig.geo.latitude,
       longitude: siteConfig.geo.longitude,
     },
-    sameAs: [siteConfig.facebook],
+    amenitiesFeature: [
+      "OutdoorSeating",
+      "LiveMusic",
+      "Takeout",
+    ],
+    sameAs: [siteConfig.facebook, siteConfig.facebookShare],
     hasMap: siteConfig.waze,
     // Nota deliberada: `openingHoursSpecification` NÃO é emitido.
     // Os horários atuais são indicativos e ainda não foram confirmados pelo

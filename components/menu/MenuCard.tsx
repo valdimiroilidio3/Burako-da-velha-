@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Plus } from "lucide-react";
-import type { MenuItem } from "@/types/menu";
+import { BadgeCheck, Plus, Quote } from "lucide-react";
+import { SOURCE_LABEL, SOURCE_TONE, type MenuItem } from "@/types/menu";
 import { MENU_CONFIRMED } from "@/lib/menu";
 import { formatMZN } from "@/lib/formatters";
 import { Plate } from "@/components/ui/Plate";
@@ -77,6 +77,26 @@ export function MenuCard({ item, categoryName, onOpen, onAdd }: MenuCardProps) {
         <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
           {item.description}
         </p>
+
+        <div className="mt-3.5 flex flex-wrap items-center gap-2">
+          <Tag
+            tone={SOURCE_TONE[item.source]}
+            icon={
+              item.source === "oficial" ? (
+                <BadgeCheck size={11} aria-hidden="true" />
+              ) : (
+                <Quote size={10} aria-hidden="true" />
+              )
+            }
+          >
+            {SOURCE_LABEL[item.source]}
+          </Tag>
+          {!item.exactName && (
+            <span className="text-[0.58rem] uppercase tracking-[0.14em] text-faint">
+              nome descritivo
+            </span>
+          )}
+        </div>
 
         {item.note && (
           <p className="mt-3 text-xs italic text-ember-300/80">{item.note}</p>

@@ -4,22 +4,23 @@ import { Reveal, RevealLines } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { LinkButton } from "@/components/ui/Button";
 import { MascotFrame } from "@/components/brand/MascotFrame";
+import { ROOMS_DESCRIPTION } from "@/lib/menu";
 
 const pillars = [
   {
-    kicker: "01 · Padaria",
-    title: "Forno de manhã cedo",
-    body: "Pão e bolos saídos do forno logo ao início do dia, junto à EN4.",
+    kicker: "Sala 1",
+    title: "Padaria e Pastelaria",
+    body: "O pão fresco é o item mais citado por quem cá vem; os bolos ficam ao balcão.",
   },
   {
-    kicker: "02 · Cozinha",
-    title: "Sabores de casa",
-    body: "Pratos de matriz moçambicana, cozinhados devagar e servidos sem pressa.",
+    kicker: "Sala 2",
+    title: "Restaurante",
+    body: "Cozinha maioritariamente portuguesa, com peixe e mariscos.",
   },
   {
-    kicker: "03 · Esplanada",
-    title: "Lugar de estar",
-    body: "Mesa fora, conversa demorada e café que acompanha a tarde.",
+    kicker: "Sala 3",
+    title: "Esplanada",
+    body: "Mesa ao ar livre, cerveja fresca e música ao vivo aos fins de semana.",
   },
 ];
 
@@ -46,15 +47,20 @@ export function Identity() {
 
           <RevealLines
             className="mt-5 text-display-2 text-warmwhite"
-            lines={["Um buraco no chão,", "o calor que fica", "e a mesa posta."]}
+            lines={["Três salas,", "um forno,", "a mesa posta."]}
           />
 
           <Reveal delay={140}>
             <p className="mt-7 max-w-xl text-[1.02rem] leading-relaxed text-muted">
-              Há sabores que começam num fogo baixo, perto da terra, e cheiram a
-              casa de família. É esse registo que o Burako da Velha procura: padaria,
-              pastelaria, restaurante e esplanada no mesmo endereço da Matola — um
-              lugar de passagem que quer ser lugar de paragem.
+              Há sabores que cheiram a casa de família. É esse registo que o Burako
+              da Velha procura, no mesmo endereço da EN4, em Matola — um lugar de
+              passagem que quer ser lugar de paragem.
+            </p>
+            <p className="mt-4 max-w-xl border-l border-ember/45 pl-4 text-sm leading-relaxed text-faint">
+              {ROOMS_DESCRIPTION}
+              <span className="mt-1.5 block text-[0.58rem] uppercase tracking-[0.16em] text-ember/75">
+                descrição oficial da página do restaurante
+              </span>
             </p>
           </Reveal>
 

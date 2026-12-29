@@ -127,16 +127,15 @@ export function Footer() {
               </h3>
               <ul className="mt-3 space-y-2">
                 {siteConfig.hours.map((h) => (
-                  <li key={h.days} className="flex items-baseline justify-between gap-4 text-sm">
-                    <span className="text-warmwhite/65">{h.days}</span>
-                    <span className="tabular-nums text-warmwhite">
-                      {h.open} – {h.close}
-                    </span>
+                  <li key={h.label} className="flex items-baseline justify-between gap-4 text-sm">
+                    <span className="text-warmwhite/65">{h.label}</span>
+                    <span className="text-right text-warmwhite">{h.value}</span>
                   </li>
                 ))}
               </ul>
               <p className="mt-3 text-[0.68rem] text-faint">
-                A confirmar com o restaurante — podem variar em feriados.
+                Por serviço: as fontes públicas divergem nas horas exactas. A
+                confirmar com a casa.
               </p>
             </div>
           </div>

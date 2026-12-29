@@ -126,9 +126,9 @@ export function Hero() {
               transition={{ duration: 1, delay: reduce ? 0 : 1.1 }}
               className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.68rem] uppercase tracking-[0.16em] text-faint"
             >
-              <span>Padaria desde as 07:00</span>
+              <span>Três salas no mesmo endereço</span>
               <span className="hidden h-3 w-px bg-warmwhite/20 sm:block" />
-              <span>Esplanada</span>
+              <span>Padaria · Restaurante · Esplanada</span>
               <span className="hidden h-3 w-px bg-warmwhite/20 sm:block" />
               <span>Pedidos por WhatsApp</span>
             </motion.p>

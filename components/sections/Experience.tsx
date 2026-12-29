@@ -11,6 +11,7 @@ import { Phone } from "lucide-react";
  * do espaço assim que chegarem (ver ASSETS-NECESSARIOS.md), mudando `src`
  * para /images/gallery/*.jpg e `placeholder` para false.
  */
+// Substituir por fotografias reais (ver ASSETS-PENDENTES.md §2).
 const shots: GalleryShot[] = [
   {
     id: "fachada",
@@ -66,9 +67,9 @@ export function Experience() {
             Da padaria à esplanada
           </h2>
           <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">
-            Um percurso pelo que se vê ao entrar: o balcão da padaria, a sala do
-            restaurante, a doçaria da pastelaria e as mesas lá fora. Arraste para o
-            lado para percorrer a galeria.
+            A casa divide-se em três salas: padaria e pastelaria, restaurante e
+            esplanada. Um percurso pelo que se vê ao entrar — arraste para o lado
+            para percorrer a galeria.
           </p>
         </Reveal>
 

@@ -153,29 +153,58 @@ export default function ContactosPage() {
             </h3>
             <ul className="mt-8 divide-y divide-warmwhite/10 border-y border-warmwhite/10">
               {siteConfig.hours.map((h) => (
-                <li key={h.days} className="flex items-baseline justify-between gap-6 py-4">
-                  <span className="text-sm text-warmwhite/80">{h.days}</span>
-                  <span className="flex items-baseline gap-3">
-                    <span className="text-sm text-faint">{h.note}</span>
-                    <span className="display-serif text-xl tabular-nums text-warmwhite">
-                      {h.open} – {h.close}
+                <li key={h.label} className="py-4">
+                  <div className="flex items-baseline justify-between gap-6">
+                    <span className="text-sm text-warmwhite/80">{h.label}</span>
+                    <span className="display-serif text-xl leading-tight text-warmwhite">
+                      {h.value}
                     </span>
-                  </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-faint">{h.note}</p>
                 </li>
               ))}
             </ul>
             <p className="mt-5 flex items-start gap-2.5 text-xs leading-relaxed text-faint">
               <Clock size={14} className="mt-px shrink-0 text-ember" aria-hidden="true" />
-              Horários indicativos, a confirmar com o restaurante. Podem mudar em
-              feriados e dias festivos.
+              As fontes públicas divergem sobre as horas exactas de abertura e
+              fecho, por isso apresentam-se aqui por serviço. Confirmar com a casa
+              antes de publicar horários fixos.
             </p>
+          </Reveal>
+
+          <Reveal delay={100} className="lg:col-span-12">
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-warmwhite/10 bg-warmwhite/8 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="bg-charcoal-950 p-6">
+                <p className="text-[0.6rem] uppercase tracking-[0.2em] text-faint">
+                  Faixa de preço
+                </p>
+                <p className="display-serif mt-2 text-2xl text-warmwhite">
+                  {siteConfig.priceBand.perPerson}
+                </p>
+                <p className="mt-1.5 text-xs text-faint">
+                  Estimativa de terceiros ({siteConfig.priceBand.source}), não
+                  tabela oficial.
+                </p>
+              </div>
+              {siteConfig.extras.map((e) => (
+                <div key={e.label} className="bg-charcoal-950 p-6">
+                  <p className="text-[0.6rem] uppercase tracking-[0.2em] text-faint">
+                    A casa tem
+                  </p>
+                  <p className="display-serif mt-2 text-2xl leading-tight text-warmwhite">
+                    {e.label}
+                  </p>
+                  <p className="mt-1.5 text-xs text-faint">{e.note}</p>
+                </div>
+              ))}
+            </div>
           </Reveal>
 
           <Reveal delay={120} className="lg:col-span-7">
             <div className="surface overflow-hidden rounded-2xl">
               <iframe
                 title="Mapa da localização do Burako da Velha, EN4, Matola"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=32.4384%2C-25.9825%2C32.4784%2C-25.9425&layer=mapnik&marker=-25.9625%2C32.4584"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=%32.4333%2C-25.9626%2C32.4733%2C-25.9226&layer=mapnik&marker=-25.94262%2C32.45332"
                 className="h-[22rem] w-full border-0 grayscale-[35%] invert-[92%] contrast-[92%] sepia-[18%] sm:h-[26rem]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -201,8 +230,9 @@ export default function ContactosPage() {
               </div>
             </div>
             <p className="mt-4 text-xs text-faint">
-              Posição aproximada. As coordenadas exatas devem ser confirmadas com o
-              restaurante.
+              Coordenadas retiradas de listagens públicas (que divergem entre si:{" "}
+              {siteConfig.plusCodes.join(", ")}). O pin exacto tem de ser confirmado
+              pela casa.
             </p>
           </Reveal>
         </div>

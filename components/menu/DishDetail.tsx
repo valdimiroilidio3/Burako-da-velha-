@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Minus, Plus, ShoppingCart } from "lucide-react";
-import type { MenuItem } from "@/types/menu";
+import { SOURCE_LABEL, SOURCE_TONE, type MenuItem } from "@/types/menu";
 import { MENU_CONFIRMED, getCategory } from "@/lib/menu";
 import { formatMZN } from "@/lib/formatters";
 import { Plate } from "@/components/ui/Plate";
@@ -82,6 +82,20 @@ export function DishDetail({ item, onClose, onAdd }: DishDetailProps) {
             {item.note && (
               <p className="mt-3 text-sm italic text-ember-300/85">{item.note}</p>
             )}
+
+            <div className="mt-4 rounded-xl border border-warmwhite/10 bg-warmwhite/[0.03] p-4">
+              <p className="flex flex-wrap items-center gap-2 text-[0.6rem] uppercase tracking-[0.18em] text-warmwhite/70">
+                <Tag tone={SOURCE_TONE[item.source]}>{SOURCE_LABEL[item.source]}</Tag>
+                {!item.exactName && (
+                  <span className="text-faint">nome descritivo, não o nome do cartão</span>
+                )}
+              </p>
+              {item.sourceNote && (
+                <blockquote className="mt-2.5 border-l border-ember/40 pl-3 text-xs italic leading-relaxed text-muted">
+                  {item.sourceNote}
+                </blockquote>
+              )}
+            </div>
 
             <div className="mt-5 flex items-baseline gap-3 border-y border-warmwhite/10 py-4">
               {showPrice ? (

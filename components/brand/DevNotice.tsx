@@ -17,7 +17,7 @@ export function DevNotice() {
 
   const pending = [
     !MENU_CONFIRMED && "Pratos e preços do menu por confirmar",
-    ...siteConfig.hours.map((h) => `Horário “${h.days}” a confirmar`),
+    "Horários por confirmar (fontes públicas divergem)",
     !siteConfig.whatsappConfirmed && "Número de WhatsApp por validar",
     !siteConfig.deliveryConfirmed && "Serviço de entrega por confirmar",
     "Logótipo oficial em falta",

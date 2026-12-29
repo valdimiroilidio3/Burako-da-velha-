@@ -9,6 +9,22 @@ pontos abaixo têm de ser resolvidos com os ficheiros reais.
 
 ---
 
+## 0. O que foi apurado (menu real, dez/2026)
+
+Pesquisa externa feita para substituir o cartão ilustrativo por dados reais:
+
+| Fonte | O que dá a conhecer |
+|---|---|
+| Página oficial (Facebook, trecho indexado) | **As três salas**: “a sala de Padaria Pastelaria, a sala de restaurante e uma esplanada”. Usado como estrutura do cartão. |
+| Agregador de ementas (menuweb) | Apenas categorias automáticas — pão, cerveja, café. **Sem pratos nem preços.** |
+| Listagens (TripTap, WorldPlaces, Mindtrip) | GPS `-25.94262, 32.45332`; cozinha **portuguesa** + mariscos; faixa **500–1500 MZN/pessoa**; horários divergentes |
+| Avaliações públicas | Pão fresco, bolos, **leitão**, peixe/mariscos, cerveja 2M ao pressão, café, música ao vivo e karaoke ao fim de semana, esplanada, estacionamento limitado, balancé para crianças |
+
+**Conclusão: não existe carta oficial pública com preços.** Por isso os itens do
+site têm proveniência explícita e os preços continuam “Sob consulta”. Ver §6.
+
+---
+
 ## 1. Estado atual (o que é provisório)
 
 | Elemento | Estado | Como está assinalado no site |
@@ -17,7 +33,7 @@ pontos abaixo têm de ser resolvidos com os ficheiros reais.
 | Versão da personagem com microfone | 🟡 arquivada | `velha-original.jpeg` guardado; trocar o `MASCOT_SRC` para a usar |
 | Personagem ilustrada | ✅ **entregue e aplicada** | `public/images/brand/velha-prato.jpg` — usada na entrada, no hero, em Sobre e no carrinho vazio |
 | Fotografias (fachada, interior, pratos, padaria, esplanada) | ❌ em falta | Placeholders de marca com o selo **“Imagem provisória”** |
-| Nomes de pratos | ⚠️ ilustrativos | Aviso no topo do menu + etiqueta **“Dados por confirmar”** |
+| Nomes de pratos | 🟡 **reconstruídos de fontes públicas** | Chip de proveniência em cada item (“Citado em avaliações” / “Fonte de terceiros”) + legenda no topo do menu |
 | Preços | ❌ por confirmar | Mostram-se sempre como **“Sob consulta”** (nunca valores fictícios) |
 | Horários | ⚠️ indicativos | Nota “a confirmar com o restaurante”; JSON-LD inclui-os marcado como indicativo |
 | WhatsApp `+258 84 378 9970` | ⚠️ por validar | Etiqueta **“a validar”** na página de contactos |
@@ -111,3 +127,36 @@ casa voltar ao microfone, basta trocar `MASCOT_SRC`.
   prato no site);
 - se os elementos do prato devem corresponder a um prato realmente servido;
 - se existe uma versão vetorial/transparente para composições sobre fundo escuro.
+
+---
+
+## 6. Para fechar o menu real — o que a casa precisa de enviar
+
+A forma mais rápida: **fotografar o cartão impresso ou o quadro de preços**
+(enviar a foto; é legível e extraio tudo daí). Alternativas: lista escrita no
+WhatsApp, ou PDF/planilha.
+
+Para cada prato, preciso de:
+
+1. **Nome exacto** como aparece no cartão (agora vários são descritivos — a
+   interface marca “nome descritivo” enquanto não for o nome oficial);
+2. **Preço em MZN**;
+3. **Categoria** real (as salas são: Padaria Pastelaria · Restaurante · Esplanada);
+4. **Disponibilidade** (fixo, só alguns dias, ou do dia);
+5. **Opções** (tamanho, acompanhamento, sem acréscimo ou com);
+6. **Fotografia** do prato, se existir.
+
+Também falta confirmar:
+- horários exactos (as três fontes públicas divergem — o site mostra por
+  serviço em vez de afirmar horas);
+- se a **entrega ao domicílio** existe;
+- se **500–1500 MZN por pessoa** é uma descrição honesta da casa (é estimativa
+  de terceiros, não tabela oficial);
+- se podemos publicar a avaliação média pública (4,1★/~1,8k no Google; 4,4★/10
+  noutro agregador) — por agora **não publicamos**, para não dar como nosso um
+  número que não verificámos;
+- o **pin exacto** no mapa (os códigos Plus das fontes são três diferentes).
+
+Quando os dados chegarem: `lib/menu.ts` passa `MENU_CONFIRMED = true`, cada item
+recebe `source: "oficial"` e `exactName: true`, e os chips de proveniência
+desaparecem sozinhos — o desenho já está preparado para isso.
