@@ -40,6 +40,7 @@ export function MenuCard({ item, categoryName, onOpen, onAdd }: MenuCardProps) {
         <Plate
           src={item.image}
           placeholder={item.imagePlaceholder}
+          illustrative={item.imageIllustrative}
           alt={
             isUnavailable
               ? `${item.name} — temporariamente indisponível`

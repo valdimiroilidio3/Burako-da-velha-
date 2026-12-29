@@ -75,8 +75,9 @@ export const menuItems: MenuItem[] = [
     description:
       "Pão cozido na padaria da casa, vendido ao balcão ao longo do dia.",
     price: null,
-    image: "placeholder:padaria",
-    imagePlaceholder: true,
+    image: "/images/menu/pao-fresco.jpg",
+    imagePlaceholder: false,
+    imageIllustrative: true,
     source: "avaliacoes",
     sourceNote:
       "«Nice place to Eat ..specially fresh bread» e «the freshest bread ever» — avaliações públicas.",
@@ -92,8 +93,9 @@ export const menuItems: MenuItem[] = [
     description:
       "Bolos e doces feitos na pastelaria, expostos ao balcão para levar ou comer na mesa.",
     price: null,
-    image: "placeholder:pastelaria",
-    imagePlaceholder: true,
+    image: "/images/menu/bolos-casaria.jpg",
+    imagePlaceholder: false,
+    imageIllustrative: true,
     source: "avaliacoes",
     sourceNote:
       "«Very nice bakery excelent bread and cakes» — avaliação pública.",
@@ -108,8 +110,9 @@ export const menuItems: MenuItem[] = [
     description:
       "Fecho de refeição escolhido ao balcão; a equipa ajuda na escolha.",
     price: null,
-    image: "placeholder:pastelaria",
-    imagePlaceholder: true,
+    image: "/images/menu/sobremesas.jpg",
+    imagePlaceholder: false,
+    imageIllustrative: true,
     source: "avaliacoes",
     sourceNote:
       "«staff were very helpful in choosing deserts» — avaliação pública.",
@@ -124,8 +127,9 @@ export const menuItems: MenuItem[] = [
     description:
       "O núcleo do cartão da sala de restaurante: pratos de cozinha portuguesa servidos ao almoço e ao jantar.",
     price: null,
-    image: "placeholder:principais",
-    imagePlaceholder: true,
+    image: "/images/menu/cozinha-portuguesa.jpg",
+    imagePlaceholder: false,
+    imageIllustrative: true,
     source: "avaliacoes",
     sourceNote:
       "«the menu is mostly Portuguese food», «Portuguese cuisine right by the N4 road» — avaliações públicas.",
@@ -141,8 +145,9 @@ export const menuItems: MenuItem[] = [
     description:
       "O prato singled por um visitante como paragem obrigatória da casa.",
     price: null,
-    image: "placeholder:principais",
-    imagePlaceholder: true,
+    image: "/images/menu/leitao.jpg",
+    imagePlaceholder: false,
+    imageIllustrative: true,
     source: "avaliacoes",
     sourceNote:
       "«if you go there you must try their leitao» — avaliação pública.",
@@ -156,8 +161,9 @@ export const menuItems: MenuItem[] = [
     description:
       "Variedade de pratos de marisco e peixe, além da cozinha portuguesa.",
     price: null,
-    image: "placeholder:principais",
-    imagePlaceholder: true,
+    image: "/images/menu/peixe-mariscos.jpg",
+    imagePlaceholder: false,
+    imageIllustrative: true,
     source: "avaliacoes",
     sourceNote:
       "«They also have a variety of seafood dishes too»; categorias públicas: Seafood.",
@@ -172,8 +178,9 @@ export const menuItems: MenuItem[] = [
     description:
       "Cerveja fresca ao balcão e na esplanada — a mais referida nas visitas.",
     price: null,
-    image: "placeholder:bebidas",
-    imagePlaceholder: true,
+    image: "/images/menu/cerveja-pressao.jpg",
+    imagePlaceholder: false,
+    imageIllustrative: true,
     source: "avaliacoes",
     sourceNote:
       "«love the cold beer» e «Nice cool draft 2M» — avaliações públicas.",
@@ -186,8 +193,9 @@ export const menuItems: MenuItem[] = [
     category: "bebidas",
     description: "Café servido ao balcão da padaria e na esplanada.",
     price: null,
-    image: "placeholder:bebidas",
-    imagePlaceholder: true,
+    image: "/images/menu/cafe.jpg",
+    imagePlaceholder: false,
+    imageIllustrative: true,
     source: "agregador",
     sourceNote: "Categoria 'Hot Drinks: Coffee' em lista de terceiros.",
     exactName: false,

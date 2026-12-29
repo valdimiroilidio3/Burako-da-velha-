@@ -40,6 +40,9 @@ export default function MenuPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-2 text-[0.62rem] uppercase tracking-[0.14em] text-warmwhite/45">
+            as imagens são direção de arte, não fotografias dos pratos servidos
+          </p>
         </div>
       </div>
 

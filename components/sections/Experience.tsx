@@ -4,7 +4,7 @@ import { Gallery, type GalleryShot } from "@/components/gallery/Gallery";
 import { Reveal } from "@/components/motion/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import { contactLinks } from "@/lib/site";
-import { Phone } from "lucide-react";
+import { CameraOff, Phone } from "lucide-react";
 
 /**
  * As fotografias abaixo são placeholders de marca. Substituir por fotos reais
@@ -73,7 +73,18 @@ export function Experience() {
           </p>
         </Reveal>
 
-        <div className="mt-12">
+        <div className="mt-8 mb-6 flex items-start gap-3 rounded-xl border border-warmwhite/12 bg-warmwhite/[0.03] p-4">
+          <CameraOff size={16} className="mt-0.5 shrink-0 text-ember" aria-hidden="true" />
+          <p className="text-xs leading-relaxed text-muted">
+            Estas imagens são{" "}
+            <span className="text-warmwhite">placeholder de marca</span>, não
+            fotografias do Burako da Velha. A fachada e as salas têm de ser
+            fotografadas no local: publicar um espaço gerado por IA faria o
+            cliente chegar e não reconhecer o lugar.
+          </p>
+        </div>
+
+        <div>
           <Gallery shots={shots} />
         </div>
 

@@ -22,7 +22,8 @@ export function DevNotice() {
     !siteConfig.deliveryConfirmed && "Serviço de entrega por confirmar",
     "Logótipo oficial em falta",
     "Personagem ilustrada original em falta",
-    "Fotografias reais (fachada, interior, pratos) em falta",
+    "Fotografia real do espaço (fachada e salas) por tirar",
+    "Fotografia real dos pratos por tirar (imagens atuais são geradas)",
   ].filter(Boolean) as string[];
 
   return (

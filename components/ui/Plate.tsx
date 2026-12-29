@@ -20,8 +20,10 @@ interface PlateProps {
   /** Caminho real (ex.: /images/menu/matapa.jpg) ou "placeholder:entradas". */
   src: string;
   alt: string;
-  /** true quando é ilustração provisória da marca, não fotografia. */
+  /** true quando é ilustração provisória da marca (SVG), não fotografia. */
   placeholder?: boolean;
+  /** true quando é arte gerada e não fotografia do prato/espaço real. */
+  illustrative?: boolean;
   /** Classes do contentor (controla a proporção). */
   className?: string;
   imgClassName?: string;
@@ -44,6 +46,7 @@ export function Plate({
   src,
   alt,
   placeholder = false,
+  illustrative = false,
   className = "",
   imgClassName = "",
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
@@ -114,9 +117,9 @@ export function Plate({
         />
       )}
 
-      {placeholder && (
+      {(placeholder || illustrative) && (
         <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full border border-warmwhite/15 bg-charcoal-950/70 px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.2em] text-warmwhite/55">
-          Imagem provisória
+          {placeholder ? "Imagem provisória" : "Imagem ilustrativa"}
         </span>
       )}
     </div>

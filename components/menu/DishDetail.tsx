@@ -58,6 +58,7 @@ export function DishDetail({ item, onClose, onAdd }: DishDetailProps) {
           <Plate
             src={item.image}
             placeholder={item.imagePlaceholder}
+            illustrative={item.imageIllustrative}
             alt={`${item.name} — ${category?.name ?? ""} do Burako da Velha`}
             className="h-56 w-full sm:h-full sm:min-h-[420px]"
             sizes="(min-width: 640px) 50vw, 100vw"

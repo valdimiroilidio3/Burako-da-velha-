@@ -32,7 +32,9 @@ site têm proveniência explícita e os preços continuam “Sob consulta”. Ve
 | Logótipo oficial | ❌ em falta | Marca provisória abstracta (forno/lume) em `public/images/brand/logo-mark.svg` |
 | Versão da personagem com microfone | 🟡 arquivada | `velha-original.jpeg` guardado; trocar o `MASCOT_SRC` para a usar |
 | Personagem ilustrada | ✅ **entregue e aplicada** | `public/images/brand/velha-prato.jpg` — usada na entrada, no hero, em Sobre e no carrinho vazio |
-| Fotografias (fachada, interior, pratos, padaria, esplanada) | ❌ em falta | Placeholders de marca com o selo **“Imagem provisória”** |
+| Fotografias dos **pratos** | 🟡 **direção de arte gerada (8)** | JPEG próprios em `public/images/menu/`, com o selo **“Imagem ilustrativa”** |
+| Hero e fundo do CTA | 🟡 **gerados** | `public/images/restaurant/hero-mesa.jpg`, `hero-prato.jpg` |
+| Fotografias do **espaço** (fachada, salas, esplanada) | ❌ **em falta — não geradas de propósito** | Gallery com **“Imagem provisória”** + aviso na secção |
 | Nomes de pratos | 🟡 **reconstruídos de fontes públicas** | Chip de proveniência em cada item (“Citado em avaliações” / “Fonte de terceiros”) + legenda no topo do menu |
 | Preços | ❌ por confirmar | Mostram-se sempre como **“Sob consulta”** (nunca valores fictícios) |
 | Horários | ⚠️ indicativos | Nota “a confirmar com o restaurante”; JSON-LD inclui-os marcado como indicativo |
@@ -55,7 +57,7 @@ Colocar no repositório e depois trocar os caminhos indicados.
   sobre os fundos escuros, sem o retângulo de papel
 - `og-cover.png` → **1200 × 630** (imagem de partilha social)
 
-### Restaurante — `public/images/restaurant/`
+### Restaurante — `public/images/restaurant/`  ← PRIORIDADE, não é substituível por IA
 - `fachada-1.jpg` (exterior, luz de fim de tarde ideal)
 - `interior-1.jpg`, `interior-2.jpg`
 - `esplanada-1.jpg`
@@ -160,3 +162,33 @@ Também falta confirmar:
 Quando os dados chegarem: `lib/menu.ts` passa `MENU_CONFIRMED = true`, cada item
 recebe `source: "oficial"` e `exactName: true`, e os chips de proveniência
 desaparecem sozinhos — o desenho já está preparado para isso.
+
+---
+
+## 7. Estado das imagens (implementação de dez/2026)
+
+**Já implementadas — direção de arte gerada (1.26 MB, 10 ficheiros):**
+
+| Uso | Ficheiro | Estado |
+|---|---|---|
+| 8 itens do cartão | `public/images/menu/*.jpg` (1200×900, q78) | “Imagem ilustrativa” |
+| Fundo do hero + banda de CTA | `restaurant/hero-mesa.jpg` (1600×1000) | “Imagem ilustrativa” |
+| Cartão lateral do hero | `restaurant/hero-prato.jpg` (900×1125) | “Imagem ilustrativa” |
+
+Direção de arte: luz lateral quente, fundo carvão, brasa, madeira gasta,
+vapor — coerente com a paleta laranja queimado/charcoal e com cozinha de
+forno e carvão. Todas via `next/image` (AVIF/WebP, `srcset`, `sizes`).
+
+**Deliberadamente NÃO geradas:** fachada e salas interiores. Uma imagem gerada
+fingiria ser o teu espaço real; o cliente chegaria e não reconheceria o lugar.
+A secção Experiência mantém placeholders com aviso explícito. **Estas são as
+fotos a tirar no local** — telemóvel recente basta:
+
+1. Fachada com a rua visível, fim de tarde (luz oblíqua);
+2. Balcão da padaria com pão exposto;
+3. Sala de jantar ampla;
+4. Esplanada com mesas postas;
+5. Balcão/vitrine da pastelaria;
+6. 2 a 3 pratos realmente servidos, fotografados de cima e de lado.
+
+Ao entrarem, cada `placeholder: true` passa a `false` e o selo desaparece.

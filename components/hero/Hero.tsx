@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight, MapPin, Phone } from "lucide-react";
@@ -37,16 +38,14 @@ export function Hero() {
         className="absolute inset-0 -z-0"
         style={{ y: imgY, scale: imgScale }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/placeholders/hero.svg"
+        <Image
+          src="/images/restaurant/hero-mesa.jpg"
           alt=""
-          className="h-full w-full object-cover opacity-45 sm:opacity-40"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          width={1600}
-          height={1000}
+          fill
+          priority
+          sizes="100vw"
+          quality={72}
+          className="object-cover opacity-55 sm:opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/72 to-charcoal-950/35" />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950/88 via-charcoal-950/45 to-transparent" />
@@ -142,15 +141,14 @@ export function Hero() {
             className="relative hidden lg:col-span-5 lg:block"
           >
             <div className="relative ml-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] border border-warmwhite/12 shadow-[0_50px_120px_-40px_rgba(0,0,0,0.9)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/placeholders/principais.svg"
-                alt="Prato de matriz moçambicana servido no Burako da Velha"
-                className="h-full w-full object-cover"
-                loading="eager"
-                decoding="async"
-                width={1200}
-                height={1200}
+              <Plate
+                src="/images/restaurant/hero-prato.jpg"
+                alt="Peixe grelhado no carvão com matapa e arroz — imagem ilustrativa, não fotografia do prato servido"
+                illustrative
+                priority
+                sizes="(min-width: 1024px) 30vw, 100vw"
+                className="h-full w-full bg-charcoal-800"
+                imgClassName="transition-transform duration-[1400ms] ease-editorial hover:scale-[1.03]"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/70 to-transparent p-6">
                 <p className="eyebrow text-[0.55rem]">Em destaque</p>

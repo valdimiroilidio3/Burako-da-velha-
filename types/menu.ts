@@ -67,8 +67,13 @@ export interface MenuItem {
   price: number | null;
   /** Caminho da fotografia. Placeholder quando o asset real ainda não existe. */
   image: string;
-  /** Indica que a fotografia é um placeholder de marca, não foto real. */
+  /** true = ilustração provisória de marca (SVG), não ficheiro de imagem. */
   imagePlaceholder: boolean;
+  /**
+   * true = imagem de arte/direção (gerada), NÃO fotografia do prato da casa.
+   * Mantém-se visível na interface até existir foto real.
+   */
+  imageIllustrative?: boolean;
   /** Proveniência do item — exibido na interface e usado na validação. */
   source: ItemSource;
   /** Citação/origem resumida, para transparência. */

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowRight, Phone } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
@@ -13,16 +14,14 @@ export function CtaBand() {
       className="relative overflow-hidden border-t border-warmwhite/8 bg-charcoal-950 py-20 sm:py-28"
     >
       <Parallax strength={40} className="absolute inset-0 -z-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/placeholders/hero.svg"
+        <Image
+          src="/images/restaurant/hero-mesa.jpg"
           alt=""
           aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          width={1600}
-          height={1000}
-          className="h-[120%] w-full object-cover opacity-25"
+          fill
+          sizes="100vw"
+          quality={60}
+          className="object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal-950 via-charcoal-950/85 to-charcoal-950" />
       </Parallax>
