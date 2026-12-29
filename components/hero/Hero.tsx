@@ -6,6 +6,8 @@ import { ArrowDown, ArrowRight, MapPin, Phone } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 import { RevealLines } from "@/components/motion/Reveal";
 import { siteConfig } from "@/lib/site";
+import { Plate } from "@/components/ui/Plate";
+import { MASCOT_ALT, MASCOT_SRC } from "@/components/brand/MascotFrame";
 import { contactLinks } from "@/lib/site";
 
 export function Hero() {
@@ -157,6 +159,28 @@ export function Hero() {
                 </p>
               </div>
             </div>
+
+            {/* A Velha, como cartaz sobreposto ao prato */}
+            <motion.div
+              initial={{ opacity: 0, x: reduce ? 0 : -28, rotate: reduce ? 0 : -8 }}
+              animate={{ opacity: 1, x: 0, rotate: reduce ? 0 : -4 }}
+              transition={{ duration: 1.05, delay: reduce ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={reduce ? undefined : { rotate: 0, scale: 1.02 }}
+              className="absolute -bottom-12 -left-14 z-20 w-[58%]"
+            >
+              <div className="overflow-hidden rounded-[1.25rem] border border-warmwhite/25 bg-[#e9e1cf] shadow-[0_36px_80px_-28px_rgba(0,0,0,0.92)]">
+                <Plate
+                  src={MASCOT_SRC}
+                  alt={MASCOT_ALT}
+                  priority
+                  objectFit="contain"
+                  aspect="3 / 4"
+                  sizes="(min-width: 1024px) 22vw, 320px"
+                  className="bg-[#e9e1cf]"
+                  imgClassName="p-1.5"
+                />
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

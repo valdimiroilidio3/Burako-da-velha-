@@ -31,6 +31,8 @@ interface PlateProps {
   aspect?: string;
   /** Efeito de zoom suave no hover do pai. */
   hoverZoom?: boolean;
+  /** cover preenche o contentor; contain preserva a ilustração por inteiro. */
+  objectFit?: "cover" | "contain";
 }
 
 /**
@@ -48,6 +50,7 @@ export function Plate({
   priority = false,
   aspect,
   hoverZoom = false,
+  objectFit = "cover",
 }: PlateProps) {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -92,7 +95,7 @@ export function Plate({
           decoding="async"
           onLoad={() => setStatus("ready")}
           onError={() => setStatus("error")}
-          className={`h-full w-full object-cover transition-[transform,opacity] duration-[900ms] ease-editorial ${
+          className={`h-full w-full ${objectFit} transition-[transform,opacity] duration-[900ms] ease-editorial ${
             status === "ready" ? "opacity-100" : "opacity-0"
           } ${hoverZoom ? "group-hover:scale-[1.03]" : ""} ${imgClassName}`}
         />
@@ -105,7 +108,7 @@ export function Plate({
           priority={priority}
           onLoad={() => setStatus("ready")}
           onError={() => setStatus("error")}
-          className={`object-cover transition-[transform,opacity] duration-[900ms] ease-editorial ${
+          className={`${objectFit} transition-[transform,opacity] duration-[900ms] ease-editorial ${
             status === "ready" ? "opacity-100" : "opacity-0"
           } ${hoverZoom ? "group-hover:scale-[1.05]" : ""} ${imgClassName}`}
         />

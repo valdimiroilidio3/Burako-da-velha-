@@ -78,19 +78,23 @@ export function Intro() {
 
           <div className="relative px-6 text-center">
             <motion.div
-              className="mx-auto mb-7 h-16 w-16 sm:h-20 sm:w-20"
-              initial={{ opacity: 0, y: 18, scale: 0.9 }}
+              className="mx-auto mb-7 w-[64px] sm:w-[80px]"
+              initial={{ opacity: 0, y: 18, scale: 0.92 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.85, ease: EASE, delay: 0.1 }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/brand/logo-mark.svg"
-                alt=""
-                width={80}
-                height={80}
-                className="h-full w-full"
-              />
+              <div className="overflow-hidden rounded-2xl border border-warmwhite/20 bg-[#e9e1cf] p-1 shadow-[0_18px_50px_-18px_rgba(207,90,30,0.7)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/brand/velha-prato-420.jpg"
+                  alt="A Velha, personagem do Burako da Velha, a segurar um prato"
+                  width={72}
+                  height={128}
+                  className="w-full rounded-[10px]"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
             </motion.div>
 
             <div className="overflow-hidden pb-1">

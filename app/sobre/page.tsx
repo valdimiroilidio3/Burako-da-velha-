@@ -89,15 +89,19 @@ export default function SobrePage() {
                 Uma figura que pertence à marca
               </h3>
               <p className="mt-5 text-[0.98rem] leading-relaxed text-muted">
-                O Burako da Velha tem uma personagem ilustrada própria, presente na
-                identidade do espaço. Neste site ela não foi redesenhada nem
-                substituída por uma ilustração genérica: está reservada e será
-                aplicada a partir do ficheiro oficial de alta resolução.
+                A Velha é a cara do Burako: lenço azul de bolinhas vermelhas,
+                avental de casa e tamancos de madeira, desenhada num registo de
+                cartaz antigo. Mantivemos a ilustração original — rosto, pose, cor
+                e proporções — e aplicámo-la sem redesenho nem substituição por uma figura
+                genérica.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-faint">
-                Quando recebermos o logótipo e a personagem originais, entram na
-                entrada cinematográfica, no cabeçalho e nesta secção — sem perder a
-                qualidade em ecrãs de alta densidade.
+                Por decisão da casa, apresenta-se aqui a segurar um prato servido
+                (arroz, matapa e peixe grelhado) em vez do microfone. A ilustração
+                de partida está arquivada no repositório como
+                <span className="text-warmwhite/70"> velha-original.jpeg</span>,
+                pronta a ser usada sempre que a versão com microfone seja
+                preferida.
               </p>
             </Reveal>
 

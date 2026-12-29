@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowLeft, MessageCircle, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Trash2, TriangleAlert } from "lucide-react";
 import { Overlay } from "@/components/ui/Overlay";
 import { useCart } from "@/components/cart/CartProvider";
 import { formatMZN } from "@/lib/formatters";
@@ -134,9 +134,19 @@ export function CartDrawer() {
 
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 py-16 text-center">
-            <span className="grid h-16 w-16 place-items-center rounded-full border border-warmwhite/12 text-warmwhite/35">
-              <MessageCircle size={26} aria-hidden="true" />
-            </span>
+            <div className="w-[74px] overflow-hidden rounded-xl border border-warmwhite/15 bg-[#e9e1cf] p-1 rotate-[-3deg]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/brand/velha-prato-420.jpg"
+                alt=""
+                aria-hidden="true"
+                width={68}
+                height={121}
+                className="w-full rounded-lg"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <p className="display-serif text-xl text-warmwhite">Ainda sem artigos</p>
             <p className="text-sm text-muted">
               Junte pratos do menu e envie o pedido para o WhatsApp do restaurante.
