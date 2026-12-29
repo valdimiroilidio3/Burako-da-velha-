@@ -73,6 +73,19 @@ imagens, `prefers-reduced-motion` respeitado, dimensões explícitas nas imagens
 > ⚠️ As metas numéricas de Lighthouse **não foram medidas** — este ambiente não
 > tem browser. Ver pendentes em `ASSETS-PENDENTES.md`.
 
+## Nota sobre desenvolvimento vs. produção
+
+`next dev` e `next build` partilham a pasta `.next/`. **Correr `npm run build`
+com o dev server a servir faz o dev server responder 500 em algumas rotas**
+(`MODULE_NOT_FOUND`) — não é um bug do código. Resolver com:
+
+```bash
+pkill -f "next dev" && rm -rf .next && npm run dev
+```
+
+Para validar o resultado real de deploy, use `npm run build && npm start`
+num processo separado do dev.
+
 ## Antes de publicar
 
 `ASSETS-PENDENTES.md` lista os ficheiros reais em falta (logótipo, personagem,

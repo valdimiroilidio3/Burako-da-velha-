@@ -1,0 +1,3 @@
+# Pasta de destino do conjunto da galeria (secção Experiência).
+# 5 a 8 imagens, 1600x1000.
+# Depois ligar em components/sections/Experience.tsx (src + placeholder: false).
