@@ -166,7 +166,7 @@ export function Hero() {
               animate={{ opacity: 1, x: 0, rotate: reduce ? 0 : -4 }}
               transition={{ duration: 1.05, delay: reduce ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
               whileHover={reduce ? undefined : { rotate: 0, scale: 1.02 }}
-              className="absolute -bottom-12 -left-14 z-20 w-[58%]"
+              className="absolute -bottom-10 -left-8 z-20 w-[56%] max-w-[15rem]"
             >
               <div className="overflow-hidden rounded-[1.25rem] border border-warmwhite/25 bg-[#e9e1cf] shadow-[0_36px_80px_-28px_rgba(0,0,0,0.92)]">
                 <Plate
